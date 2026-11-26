@@ -1,6 +1,6 @@
-import back.Persistencia;
-import back.Sistema;
-import front.TelaPrincipal;
+import model.Persistencia;
+import model.Sistema;
+import view.TelaPrincipal;
 
 import javax.swing.*;
 
