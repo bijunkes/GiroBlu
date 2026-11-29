@@ -5,6 +5,13 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.Duration;
 
+/**
+ * Uso de um Veiculo por um Usuario de uma estação até outro.
+ * A viagem começa no construtor que libera o veículo e a registra
+ * como viagem atual do usuário. Ela termina em encerrar(), que devolve
+ * o veículo, calcula o valor pelo Plano do usuário e debita esse valor
+ * do saldo. Depois de encerrado a viagem é um Lancamento de débido no extrato
+ */
 public class Viagem implements Lancamento {
 
     private Usuario usuario;
@@ -18,8 +25,23 @@ public class Viagem implements Lancamento {
     private BigDecimal valorPago;
     private int duracaoMinutos;
 
+    /**
+     * Saldo mínimo em reais que o usuário precisa ter para iniciar uma viagem
+     */
     private static final BigDecimal SALDO_MINIMO = new BigDecimal("5.00");
 
+    /**
+     * Inicia uma viagem. O veículo é liberado e sai da estação, e a viagem
+     * passar a ser a viagem atual do usuário.
+     *
+     * @param usuario Usuário que vai fazer a viagem
+     * @param veiculo Veículo que vai ser usado
+     * @param inicio Data e hora do início
+     * @throws RegraDeNegocioException se algum parametro for nulo, se o usuário
+     *                                 já tiver uma viagem em andamento, se o
+     *                                 saldo for menor que 5 reais ou se o veículo
+     *                                 não puder ser liberado
+     */
     public Viagem(Usuario usuario, Veiculo veiculo, LocalDateTime inicio) {
         if (usuario == null) {
             throw new RegraDeNegocioException("Informe o usuário.");
@@ -45,17 +67,59 @@ public class Viagem implements Lancamento {
         this.usuario.definirViagemAtual(this);
     }
 
+    /**
+     * @return usuário que fez a viagem
+     */
     public Usuario getUsuario() { return usuario; }
+
+    /**
+     * @return veículo usado na viagem
+     */
     public Veiculo getVeiculo() { return veiculo; }
+
+    /**
+     * @return data e hora do inicio
+     */
     public LocalDateTime getInicio() { return inicio; }
+
+    /**
+     * @return data e hora do término ou null se a viagem não terminou
+     */
     public LocalDateTime getTermino() { return termino; }
+
+    /**
+     * @return duração da viagem em minutos ou 0 se ela não terminou
+     */
     public int getDuracaoMinutos() { return duracaoMinutos; }
+
+    /**
+     * @return valor cobrado em reais arrendodado para duas casas ou null
+     *         se a viagem não terminou
+     */
     public BigDecimal getValorPago() { return valorPago; }
 
+    /**
+     * Indica se a viagem já terminou.
+     *
+     * @return true se a viagem foi encerrada.
+     */
     public boolean isEncerrada() {
         return termino != null;
     }
 
+    /**
+     * Encerra a viagem. O veículo é devolvido na estação de destino, o valor
+     * é calculado pelo Plano do usuário e arredondado para duas casa decimais
+     * e o débito é lançado no saldo.
+     * A duração é o número de minutos completos entre o início e o término.
+     *
+     * @param destino stação onde o veiculo é devolvido
+     * @param termino data e hora do término, dever ser posterior ao inicio
+     * @throws RegraDeNegocioException se algum parametro for nulo, se a viagem
+     *                                 já tiver sido encerrada, se o término não
+     *                                 for posterior ao início ou se o veículo
+     *                                 não puder ser devolvido na estação
+     */
     public void encerrar(Estacao destino, LocalDateTime termino) {
         if (termino == null) {
             throw new RegraDeNegocioException("Informe a data e a hora do término.");
@@ -83,16 +147,27 @@ public class Viagem implements Lancamento {
         usuario.concluirViagem(this);
     }
 
+    /**
+     * @return data e hora do término ou null se a viagem não terminou
+     */
     @Override
     public LocalDateTime getDataHora() {
         return termino;
     }
 
+    /**
+     * Como a viagem é um débito, o valor é o valor pago com sinal negativo.
+     *
+     * @throws NullPointerException se a viagem não tivem sido encerrada
+     */
     @Override
     public BigDecimal getValor() {
         return valorPago.negate();
     }
 
+    /**
+     * O formato é "Viagem - modelo (x min)"
+     */
     @Override
     public String getDescricao() {
         return "Viagem - " + veiculo.getModelo() + " (" + duracaoMinutos + " min)";

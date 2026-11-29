@@ -6,6 +6,15 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
+/**
+ * Ponto de entrada das operações do serviço de compartilhamento de veículos.
+ * Reúne as estações, os veículos, os usuários e as viagens, e oferece as
+ * operações de cadastro, uso e consulta. quem usa essa classe, como as tela,
+ * identifica os objetos por texto.
+ * Pode ser grava em disco por meio de Persistencia.
+ * Todas as operações lançam RegraDeNegocioException quando uma regra de
+ * negócio é violada.
+ */
 public class Sistema implements Serializable {
 
     private final ArrayList<Estacao> estacoes = new ArrayList<>();

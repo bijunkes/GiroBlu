@@ -4,21 +4,24 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
- * Regra de cálculo de valor aplicado em uma viagem a partir
- * do tipo de plano.
- * Cada tipo de plano (avulso, mensal, universitário) é uma
- * implementação desta interface, com sua própria regra de preço.
- * Assim, um tipo de plano novo pode ser criado sem alterar o código
- * dos existentes.
+ * Define como o valor de uma viagem é calculado,de acordo com o
+ * plano do usuário.
+ * Cada tipo de plano é uma implementação dessa interface, cada um
+ * com sua própria regra de preço.
+ * Assim, um novo tipo de plano pode ser criado sem alterar o código
+ * dos que já existem.
+ * Obs: A interface é Serializable para que o plano possa ser gravado
+ * junto com o usuário na persistência.
  */
 public interface Plano extends Serializable {
 
     /**
-     * Calcula o valor de uma viagem a partir do tipo de plano.
+     * Calcula o valor de uma viagem a partir da regra desse plano.
      *
-     * @param veiculo Veículo da viagem, de onde o plano obtém a tarifa e
-     *                se concede desconto
-     * @param duracao Tempo em minutos
+     * @param veiculo Veículo da viagem, de onde o plano obtém a tarifa
+     *                (taxa de desbloqueio e valor por minuto) e se
+     *                concede ou não desconto.
+     * @param duracao Duração da viagem em minutos.
      * @return Valor total da viagem em reais, sem arredondar. Pode ser
      *         0 se o plano concede minutos gratuitos com duração menor
      *         ou igual a 15min.
