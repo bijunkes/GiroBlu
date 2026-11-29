@@ -7,7 +7,6 @@ import java.time.Duration;
 
 public class Viagem implements Lancamento {
 
-    private static final long serialVersionUID = 1L;
     private Usuario usuario;
     private Veiculo veiculo;
     private Estacao estacaoOrigem;
@@ -67,7 +66,7 @@ public class Viagem implements Lancamento {
         if (this.termino != null) {
             throw new RegraDeNegocioException("Esta viagem já foi encerrada.");
         }
-        if (termino.isAfter(inicio)) {
+        if (!termino.isAfter(inicio)) {
             throw new RegraDeNegocioException("O término deve ser posterior ao início.");
         }
 
@@ -96,7 +95,7 @@ public class Viagem implements Lancamento {
 
     @Override
     public String getDescricao() {
-        return "Viagem - " + veiculo.getModelo() + " (" + duracaoMinutos + "min)";
+        return "Viagem - " + veiculo.getModelo() + " (" + duracaoMinutos + " min)";
     }
 
 }

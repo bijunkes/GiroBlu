@@ -4,12 +4,10 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.*;
-import java.text.Normalizer;
+import java.util.ArrayList;
 
 public class Sistema implements Serializable {
 
-    private static final long serialVersionUID = 1L;
     private final ArrayList<Estacao> estacoes = new ArrayList<>();
     private final ArrayList<Veiculo> veiculos = new ArrayList<>();
     private final ArrayList<Usuario> usuarios = new ArrayList<>();
@@ -197,64 +195,5 @@ public class Sistema implements Serializable {
         texto.append("\n");
 
         return texto.toString();
-    }
-
-    public ResultadoPesquisa pesquisarVeiculos(String filtro) {
-        List<String[]> linhas = new ArrayList<>();
-        for (Veiculo v : veiculos) {
-            String[] linha = {v.getCodigo(), String.valueOf(v.tipo()), v.descricao()};
-            if (contem(String.join(" ", linha), filtro)) {
-                linhas.add(linha);
-            }
-        }
-        return new ResultadoPesquisa(new String[]{"Código", "Tipo", "Descrição"},
-                linhas, linhas.size() + " veículo(s)");
-    }
-
-    public ResultadoPesquisa pesquisarEstacoes(String filtro) {
-        List<String[]> linhas = new ArrayList<>();
-        for (Estacao e : estacoes) {
-            String[] linha = {
-                    e.getNome(),
-                    String.valueOf(e.getVagas()),
-                    String.valueOf(e.getVagasLivres()),
-                    String.valueOf(e.getDisponiveis().size())
-            };
-            if (contem(String.join(" ", linha), filtro)) {
-                linhas.add(linha);
-            }
-        }
-        return new ResultadoPesquisa(
-                new String[]{"Estação", "Vagas", "Vagas livres", "Veículos disponíveis"},
-                linhas, linhas.size() + " estação(ões)");
-    }
-
-    public ResultadoPesquisa pesquisarUsuarios(String filtro) {
-        List<String[]> linhas = new ArrayList<>();
-        for (Usuario u : usuarios) {
-            String[] linha = {
-                    u.getNome(),
-                    u.getEmail(),
-                    u.getViagemAtual() != null ? "Sim" : "Não"
-            };
-            if (contem(String.join(" ", linha), filtro)) {
-                linhas.add(linha);
-            }
-        }
-        return new ResultadoPesquisa(new String[]{"Nome", "E-mail", "Em viagem"},
-                linhas, linhas.size() + " usuário(s)");
-    }
-
-    private boolean contem(String texto, String filtro) {
-        if (filtro == null || filtro.isBlank()) {
-            return true;
-        }
-        return normalizar(texto).contains(normalizar(filtro));
-    }
-
-    private String normalizar(String s) {
-        return Normalizer.normalize(s, Normalizer.Form.NFD)
-                .replaceAll("\\p{M}", "")
-                .toLowerCase();
     }
 }

@@ -4,7 +4,7 @@ import java.io.*;
 
 public class Persistencia {
 
-    private static final File PASTA = new File("dados");
+    private static final File PASTA = new File("dados-gb26");
     private static final File ARQUIVO = new File(PASTA, "sistema.bin");
 
     public static void salvar(Sistema sistema) {

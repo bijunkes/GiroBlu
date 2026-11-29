@@ -5,7 +5,6 @@ import java.util.ArrayList;
 
 public class Estacao implements Serializable {
 
-    private static final long serialVersionUID = 1L;
     private final String nome;
     private final int vagas;
     private final ArrayList<Veiculo> veiculos = new ArrayList<>();
