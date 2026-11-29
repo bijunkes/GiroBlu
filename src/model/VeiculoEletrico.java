@@ -34,7 +34,7 @@ public abstract class VeiculoEletrico extends Veiculo {
     }
 
     /**
-     * Carga mínima da bateria em % para o veículo ser liberado.
+     * Carga atual da bateria de 0 a 100
      */
     public int getBateria() {
         return bateria;
@@ -65,6 +65,8 @@ public abstract class VeiculoEletrico extends Veiculo {
 
     /**
      * Recarrega a bateria para 100%.
+     *
+     * @throws RegraDeNegocioException se o veículo estivem em uso
      */
     @Override
     public void recarregar() {

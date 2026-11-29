@@ -104,7 +104,7 @@ public class Usuario implements Serializable {
     }
 
     /**
-     * Conclui a viagem em andamento debitando o usuário do saldo, e a registra
+     * Conclui a viagem em andamento debitando o saldo do usuário, e a registra
      * no extrato e deixa o usuário sem viagem atual. É chamado por Viagem.encerrar().
      *
      * @param viagem Viagem a concluir deve ser a viagem atual do usuário

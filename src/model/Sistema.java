@@ -95,7 +95,7 @@ public class Sistema implements Serializable {
      *
      * @param nome Nome do usuário
      * @param email E-mail do usuário deve ser único
-     * @param plano Plano encontrado
+     * @param plano Plano contratado pelo usuário
      * @throws RegraDeNegocioException se já existir um usuário com esse
      *                                 e-mail ou se algum dado for inválido
      */
