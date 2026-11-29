@@ -1,8 +1,13 @@
 package model;
 
-// Situações que um veículo possui
+/**
+ * Situações em que um veículo pode estar.
+ */
 public enum EstadoVeiculo {
-    DISPONIVEL,     // Em estação e pronto para usar
-    EM_USO,         // Em viagem, não aparece em nenhuma estação
-    EM_MANUTENCAO   // Na estação, mas indisponível para viajar
+    /** Na estação e pronto para usar. */
+    DISPONIVEL,
+    /** Em viagem, não aparece em nenhuma estação. */
+    EM_USO,
+    /** Na estação, mas indisponível para viajar. */
+    EM_MANUTENCAO
 }

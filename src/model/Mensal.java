@@ -2,10 +2,12 @@ package model;
 
 import java.math.BigDecimal;
 
-// Plano mensal não paga taxa de desbloqueio e os primeiros 15 minutos são gratuitos.
+/**
+ * Plano Mensal: não paga taxa de desbloqueio e os primeiros 15 minutos são gratuitos.
+ */
 public class Mensal implements Plano {
 
-    // Minutos que não são cobrados
+    /** Minutos que não são cobrados. */
     private static final int MINUTOS_GRATIS = 15;
 
     @Override

@@ -2,7 +2,9 @@ package model;
 
 import java.math.BigDecimal;
 
-// Plano Avulso paga a taxa de desbloqueio mais o valor de cada minuto
+/**
+ * Plano Avulso: paga a taxa de desbloqueio mais o valor de cada minuto.
+ */
 public class Avulso implements Plano {
 
     @Override
