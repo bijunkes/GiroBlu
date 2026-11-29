@@ -2,14 +2,22 @@ package model;
 
 import java.io.*;
 
-// Grava e lê o Sistema inteiro em um arquivo fazendo com que os dados não se percam ao fechar o programa.
+/**
+ * Grava e lê o Sistema inteiro em um arquivo, fazendo com que os dados não se percam ao fechar o programa.
+ */
 public class Persistencia {
 
-    // Os dados ficam em dados-gb26/sistema.bin, ao lado de onde o programa é executado
+    /** Pasta onde o arquivo fica, ao lado de onde o programa é executado. */
     private static final File PASTA = new File("dados-gb26");
+    /** Arquivo com os dados: dados-gb26/sistema.bin. */
     private static final File ARQUIVO = new File(PASTA, "sistema.bin");
 
-    // Salva tudo do Sistema no arquivo e substitui o que tinha
+    /**
+     * Salva tudo do Sistema no arquivo e substitui o que tinha.
+     *
+     * @param sistema Sistema que vai ser salvo
+     * @throws RegraDeNegocioException se não for possível gravar o arquivo
+     */
     public static void salvar(Sistema sistema) {
         // Cria a pasta se ela ainda não existir
         PASTA.mkdirs();
@@ -22,7 +30,13 @@ public class Persistencia {
         }
     }
 
-    // Lê o Sistema salvo.Se for a primeira execução e nao houver Sistema ele retorna um sistema vazio.
+    /**
+     * Lê o Sistema salvo. Se for a primeira execução e não houver arquivo,
+     * retorna um Sistema vazio.
+     *
+     * @return Sistema com os dados salvos
+     * @throws RegraDeNegocioException se não for possível ler o arquivo
+     */
     public static Sistema carregar() {
         if (!ARQUIVO.exists()) {
             return new Sistema();
