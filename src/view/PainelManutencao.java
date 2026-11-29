@@ -6,6 +6,7 @@ import model.Sistema;
 import javax.swing.*;
 import java.awt.*;
 
+// Aba "Manutenção": ações sobre um veículo escolhido pelo código.
 public class PainelManutencao extends PainelBase {
 
     private final JTextField campoCodigo = new JTextField(10);
@@ -14,6 +15,7 @@ public class PainelManutencao extends PainelBase {
         super(sistema, saida);
         setLayout(new FlowLayout(FlowLayout.LEFT));
 
+        // Um único campo de código serve para os três botões
         add(new JLabel("Código do veículo:"));
         add(campoCodigo);
 
@@ -30,6 +32,7 @@ public class PainelManutencao extends PainelBase {
         add(botaoRecarregarBateria);
     }
 
+    // Marca o veículo como em manutenção (não funciona se ele estiver em uso)
     private void enviarParaManutencao() {
         try {
             sistema.enviarParaManutencao(campoCodigo.getText());
@@ -40,6 +43,7 @@ public class PainelManutencao extends PainelBase {
         }
     }
 
+    // Devolve o veículo para o estado disponível (só funciona se ele estava em manutenção)
     private void concluirManutencao() {
         try {
             sistema.concluirManutencao(campoCodigo.getText());
@@ -50,6 +54,7 @@ public class PainelManutencao extends PainelBase {
         }
     }
 
+    // Leva a bateria a 100% (só vale para veículos elétricos que não estão em uso)
     private void recarregarBateria() {
         try {
             sistema.recarregarBateria(campoCodigo.getText());
