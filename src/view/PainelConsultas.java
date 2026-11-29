@@ -6,6 +6,8 @@ import model.Sistema;
 import javax.swing.*;
 import java.awt.*;
 
+// Aba "Consultas": só lê informações do sistema, por isso nenhuma consulta chama salvar().
+// Os resultados aparecem na área de texto da parte de baixo da janela.
 public class PainelConsultas extends PainelBase {
 
     private final JTextField campoEstacao = new JTextField(14);
@@ -16,12 +18,15 @@ public class PainelConsultas extends PainelBase {
     public PainelConsultas(Sistema sistema, JTextArea saida) {
         super(sistema, saida);
         setLayout(new BorderLayout());
+        // As linhas ficam presas ao topo do painel
         add(criarLinhasConsultas(), BorderLayout.NORTH);
     }
 
+    // Monta o painel com as três linhas de consulta
     private JPanel criarLinhasConsultas() {
         JPanel linhas = new JPanel(new GridLayout(0, 1));
 
+        // Linha 1: veículos disponíveis em uma estação
         JPanel linhaDisponiveis = new JPanel(new FlowLayout(FlowLayout.LEFT));
         linhaDisponiveis.add(new JLabel("Veículos disponíveis - Estação:"));
         linhaDisponiveis.add(campoEstacao);
@@ -30,6 +35,7 @@ public class PainelConsultas extends PainelBase {
         linhaDisponiveis.add(botaoConsultarDisponiveis);
         linhas.add(linhaDisponiveis);
 
+        // Linha 2: extrato de um usuário
         JPanel linhaExtrato = new JPanel(new FlowLayout(FlowLayout.LEFT));
         linhaExtrato.add(new JLabel("Extrato - E-mail:"));
         linhaExtrato.add(campoEmailExtrato);
@@ -38,6 +44,7 @@ public class PainelConsultas extends PainelBase {
         linhaExtrato.add(botaoEmitirExtrato);
         linhas.add(linhaExtrato);
 
+        // Linha 3: faturamento em um período
         JPanel linhaFaturamento = new JPanel(new FlowLayout(FlowLayout.LEFT));
         linhaFaturamento.add(new JLabel("Faturamento - de (dd/MM/yyyy):"));
         linhaFaturamento.add(campoDataInicial);
@@ -51,6 +58,7 @@ public class PainelConsultas extends PainelBase {
         return linhas;
     }
 
+    // Lista os veículos disponíveis da estação digitada
     private void consultarDisponiveis() {
         try {
             mostrar(sistema.consultarDisponiveis(campoEstacao.getText()));
@@ -59,6 +67,7 @@ public class PainelConsultas extends PainelBase {
         }
     }
 
+    // Mostra o extrato do usuário cujo e-mail foi digitado
     private void emitirExtrato() {
         try {
             mostrar(sistema.emitirExtrato(campoEmailExtrato.getText()));
@@ -67,6 +76,7 @@ public class PainelConsultas extends PainelBase {
         }
     }
 
+    // Mostra quantas viagens e quanto foi faturado por tipo de veículo entre as duas datas
     private void consultarFaturamento() {
         try {
             mostrar(sistema.consultarFaturamento(lerData(campoDataInicial.getText()), lerData(campoDataFinal.getText())));
